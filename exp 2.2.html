@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f6f8;
+    }
+    h1 {
+      text-align: center;
+    }
+    #filter {
+      display: block;
+      margin: 20px auto;
+      padding: 10px;
+      font-size: 16px;
+    }
+    .product-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .product {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .product h3 {
+      margin: 10px 0 5px;
+    }
+    .product p {
+      margin: 0;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Product Catalog</h1>
+  <select id="filter">
+    <option value="all">All</option>
+    <option value="shoes">Shoes</option>
+    <option value="shirts">Shirts</option>
+    <option value="gadgets">Gadgets</option>
+  </select>
+
+  <div class="product-list" id="productList">
+    <div class="product" data-category="shoes">
+      <h3>Running Shoes</h3>
+      <p>Category: Shoes</p>
+    </div>
+    <div class="product" data-category="shirts">
+      <h3>Casual Shirt</h3>
+      <p>Category: Shirts</p>
+    </div>
+    <div class="product" data-category="gadgets">
+      <h3>Smartphone</h3>
+      <p>Category: Gadgets</p>
+    </div>
+    <div class="product" data-category="gadgets">
+      <h3>Wireless Earbuds</h3>
+      <p>Category: Gadgets</p>
+    </div>
+    <div class="product" data-category="shoes">
+      <h3>Formal Shoes</h3>
+      <p>Category: Shoes</p>
+    </div>
+    <div class="product" data-category="shirts">
+      <h3>T-Shirt</h3>
+      <p>Category: Shirts</p>
+    </div>
+  </div>
+
+  <script>
+    const filterDropdown = document.getElementById('filter');
+    const products = document.querySelectorAll('.product');
+
+    filterDropdown.addEventListener('change', () => {
+      const selected = filterDropdown.value;
+
+      products.forEach(product => {
+        const category = product.getAttribute('data-category');
+        if (selected === 'all' || selected === category) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
